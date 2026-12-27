@@ -1,0 +1,270 @@
+{
+  "kit": "leroue-verify-1",
+  "note": "Complete days of official Binance Vision spot trades (BTCUSDT, LTCUSDT, LINKUSDT), all seven fields, stored as rolling files of 10,000 trades. Leroue sizes include its 292-byte shared profile once and were recorded with the native C SDK after every trade was restored exactly. ClickHouse stores one merged part per market, marks and index included.",
+  "days": [
+    {
+      "date": "2024-01-01",
+      "title": "Quiet day",
+      "about": "A holiday session: the lightest of the three days.",
+      "messages": 1278589,
+      "rawJsonBytes": 148939390,
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-01-01.zip",
+          "zipSha256": "a312617d895cdae43a58551f05fc9bc6b97285fab2e5d0daf774b4fb61e0a0c0",
+          "csvSha256": "39bccbd4b04080d703947f14876216705720c47cb72cab3e5a75985ea8afc260",
+          "csvBytes": 82411197,
+          "messages": 1114623,
+          "jsonBytes": 130339986,
+          "jsonSha256": "1aa9eb64e10ab6e0391f3f526a13fb4f3ada4a26834aaa2980e98f796a166389"
+        },
+        {
+          "symbol": "LTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LTCUSDT/LTCUSDT-trades-2024-01-01.zip",
+          "zipSha256": "2f648a6ea388e4b81ae38c6ce4469e8e4288a349837688314a5d50c807eb0e57",
+          "csvSha256": "daab7d630dac86dbe9dcc0ac1e956d49453cdd20c2e6c65440bd63010526d64f",
+          "csvBytes": 4599171,
+          "messages": 65631,
+          "jsonBytes": 7421304,
+          "jsonSha256": "0d89c95d3435202851b6f1efecc42a904fe253d021b1e2db164db4cd217fa547"
+        },
+        {
+          "symbol": "LINKUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LINKUSDT/LINKUSDT-trades-2024-01-01.zip",
+          "zipSha256": "ff887de9300277ffa9ae2a1d3febbb30e2d10bd261e873786f914b42147458cf",
+          "csvSha256": "0e76a6d25cb9a89ad0f650fac0d4f8dd7f9b6353f785653192eb99cad2e0fa6e",
+          "csvBytes": 6949695,
+          "messages": 98335,
+          "jsonBytes": 11178100,
+          "jsonSha256": "f37fa003338604f8f742317adc4bfc1735185d4cb5dd238f90adb2a5b122d5d5"
+        }
+      ],
+      "recorded": {
+        "measured": "2026-12-17",
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "clickhouse": "25.8",
+        "pyarrow": "25.0.0",
+        "zstd": "1.5.7",
+        "rows": [
+          {
+            "config": "leroue-3",
+            "label": "Leroue Fast",
+            "storedBytes": 5208066
+          },
+          {
+            "config": "leroue-7",
+            "label": "Leroue Balanced",
+            "storedBytes": 5084163
+          },
+          {
+            "config": "leroue-19",
+            "label": "Leroue Dense",
+            "storedBytes": 4766531
+          },
+          {
+            "config": "clickhouse-19",
+            "label": "ClickHouse, tuned zstd-19",
+            "storedBytes": 11663230
+          },
+          {
+            "config": "parquet-19",
+            "label": "Parquet + zstd-19, tuned",
+            "storedBytes": 12892714
+          },
+          {
+            "config": "json-zstd-19",
+            "label": "JSON + zstd-19",
+            "storedBytes": 12574223
+          },
+          {
+            "config": "json-gzip-9",
+            "label": "JSON + gzip-9",
+            "storedBytes": 17086220
+          },
+          {
+            "config": "json-zstd-3",
+            "label": "JSON + zstd-3",
+            "storedBytes": 19188981
+          }
+        ]
+      }
+    },
+    {
+      "date": "2024-03-05",
+      "title": "Busy day",
+      "about": "5.3\u00d7 the trades of the quiet day.",
+      "messages": 6722540,
+      "rawJsonBytes": 781332348,
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-03-05.zip",
+          "zipSha256": "578597be13fcc5d0ffd462275fa96527cf25185462f201c40f31907eb9eefe7e",
+          "csvSha256": "8020d0455d77e91b1dee068c9ece63aa49ef06cb508f93ead5335784cd3d672e",
+          "csvBytes": 393250145,
+          "messages": 5310706,
+          "jsonBytes": 621610503,
+          "jsonSha256": "e30a14c07d69f868eb5877e5e97306c000b261d0fc8ac3ce84fb87e9ad5182ff"
+        },
+        {
+          "symbol": "LTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LTCUSDT/LTCUSDT-trades-2024-03-05.zip",
+          "zipSha256": "cb10f1a505c065f45cfb6302e95570700f87cf8ded18d0cc3f9ff5659d3b2695",
+          "csvSha256": "734ee4353cf81b7ce73faae3aef1cbd0fcb0ed0ad05437069114abc995527d51",
+          "csvBytes": 43885062,
+          "messages": 626825,
+          "jsonBytes": 70838537,
+          "jsonSha256": "bcfeb6a80d342efecffd69fdc8a9c0f2606081c7514fb1442878b828bacfd6d1"
+        },
+        {
+          "symbol": "LINKUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LINKUSDT/LINKUSDT-trades-2024-03-05.zip",
+          "zipSha256": "a4246a79ef49bfbe6fb0d88aa19258254907c6203386645eeaaf379c45de58cc",
+          "csvSha256": "dbc0427398847a13a8cee1dcbc44231e94dfe77a3c4d62cc2afddf10e4a39517",
+          "csvBytes": 55127921,
+          "messages": 785009,
+          "jsonBytes": 88883308,
+          "jsonSha256": "e69d7de9d379856d6d0b23b4da86928ccfc3459673ce930cbb9d9727d1fda992"
+        }
+      ],
+      "recorded": {
+        "measured": "2026-12-26",
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "clickhouse": "26.10.4.207",
+        "pyarrow": "26.0.1",
+        "zstd": "1.5.7",
+        "rows": [
+          {
+            "config": "leroue-3",
+            "label": "Leroue Fast",
+            "storedBytes": 28335838
+          },
+          {
+            "config": "leroue-7",
+            "label": "Leroue Balanced",
+            "storedBytes": 27756261
+          },
+          {
+            "config": "leroue-19",
+            "label": "Leroue Dense",
+            "storedBytes": 26287311
+          },
+          {
+            "config": "clickhouse-19",
+            "label": "ClickHouse, tuned zstd-19",
+            "storedBytes": 63684502
+          },
+          {
+            "config": "parquet-19",
+            "label": "Parquet + zstd-19, tuned",
+            "storedBytes": 69611446
+          },
+          {
+            "config": "json-zstd-19",
+            "label": "JSON + zstd-19",
+            "storedBytes": 66293342
+          },
+          {
+            "config": "json-gzip-9",
+            "label": "JSON + gzip-9",
+            "storedBytes": 89016739
+          },
+          {
+            "config": "json-zstd-3",
+            "label": "JSON + zstd-3",
+            "storedBytes": 100275633
+          }
+        ]
+      }
+    },
+    {
+      "date": "2024-08-05",
+      "title": "Heaviest day",
+      "about": "6.6\u00d7 the trades of the quiet day.",
+      "messages": 8498211,
+      "rawJsonBytes": 988588411,
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/BTCUSDT/BTCUSDT-trades-2024-08-05.zip",
+          "zipSha256": "779e9a8c248823392f6ce181b157f2cab1657019b40866cbb028a69dabca13bb",
+          "csvSha256": "3089bbf8affd8667c99ab52c1c50ee167d34e0e8739484ea35f22894dcfd8554",
+          "csvBytes": 558376455,
+          "messages": 7568497,
+          "jsonBytes": 883821826,
+          "jsonSha256": "10a32e55005a857c05f32e834d522e3c51bf1afc3bebcc5460ff53b014f45356"
+        },
+        {
+          "symbol": "LTCUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LTCUSDT/LTCUSDT-trades-2024-08-05.zip",
+          "zipSha256": "8379b90eb546f409c29ecba5b5fa8dcae0c32658ac3f67e84ecf61ba43757a3c",
+          "csvSha256": "3595b30c67373ee829ab56163a439bfc6796ca33b587fe5e97a33dc6aed6cfdb",
+          "csvBytes": 35848136,
+          "messages": 513935,
+          "jsonBytes": 57947341,
+          "jsonSha256": "35d2851296a577129f74b9f2a75d2da16898a35b9695203563ca4fff8b6ca37f"
+        },
+        {
+          "symbol": "LINKUSDT",
+          "url": "https://data.binance.vision/data/spot/daily/trades/LINKUSDT/LINKUSDT-trades-2024-08-05.zip",
+          "zipSha256": "d8f50fa432d34e52c28350dcedc3139be09c42789d1924bc90bbfafcf15b247a",
+          "csvSha256": "dfc72619cbe3b42b62e25f08879d3c30b9cb43e495e0c9859e7f8ac5349c5172",
+          "csvBytes": 28940747,
+          "messages": 415779,
+          "jsonBytes": 46819244,
+          "jsonSha256": "ee668d9ff8fc2c61fdb385988794a029ef67421c1b2e8e14143b6e04d0f86317"
+        }
+      ],
+      "recorded": {
+        "measured": "2026-12-26",
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "clickhouse": "26.10.4.207",
+        "pyarrow": "26.0.1",
+        "zstd": "1.5.7",
+        "rows": [
+          {
+            "config": "leroue-3",
+            "label": "Leroue Fast",
+            "storedBytes": 32548273
+          },
+          {
+            "config": "leroue-7",
+            "label": "Leroue Balanced",
+            "storedBytes": 31838323
+          },
+          {
+            "config": "leroue-19",
+            "label": "Leroue Dense",
+            "storedBytes": 30221826
+          },
+          {
+            "config": "clickhouse-19",
+            "label": "ClickHouse, tuned zstd-19",
+            "storedBytes": 72673866
+          },
+          {
+            "config": "parquet-19",
+            "label": "Parquet + zstd-19, tuned",
+            "storedBytes": 80981331
+          },
+          {
+            "config": "json-zstd-19",
+            "label": "JSON + zstd-19",
+            "storedBytes": 74973455
+          },
+          {
+            "config": "json-gzip-9",
+            "label": "JSON + gzip-9",
+            "storedBytes": 100512172
+          },
+          {
+            "config": "json-zstd-3",
+            "label": "JSON + zstd-3",
+            "storedBytes": 113022302
+          }
+        ]
+      }
+    }
+  ]
+}
