@@ -1,4 +1,4 @@
-# Leroue Archive — storage, write/restore speed, memory and indexed reads
+# Leroue Archive - storage, write/restore speed, memory and indexed reads
 
 ## Current archive release (17 December 2026)
 
