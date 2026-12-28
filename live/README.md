@@ -1,4 +1,4 @@
-# Leroue Live — measured size and speed
+# Leroue Live - measured size and speed
 
 Live encoding and reading are independent of historical archive compression. The archive upgrade did not change Live bytes.
 
