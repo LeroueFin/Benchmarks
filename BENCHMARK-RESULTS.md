@@ -1,4 +1,4 @@
-# Leroue — complete measured results
+# Leroue - complete measured results
 
 Generated only from frozen public JSON; no new timing runs.
 
