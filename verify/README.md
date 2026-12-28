@@ -19,8 +19,24 @@ Load that file at **https://leroue.com/verify** to see your numbers beside Lerou
 
 Every recorded size, including the Fast and Balanced presets, is in [recorded-results.csv](recorded-results.csv). Sizes depend only on the data and the tool versions noted in `days.json`, so your baseline sizes should match ours closely; speeds depend on your machine.
 
+### ClickHouse PCO and off-the-shelf Pcodec (three full days)
+
+On the same three trading days, Leroue Dense also stayed smaller than ClickHouse configured with its beta PCO codec (best codec per column) and standalone off-the-shelf Pcodec (level 12, exact scaled numeric columns, no custom derived-column preprocessing):
+
+| Day | ClickHouse (best incl. PCO) | Pcodec (full-day, L12) | Pcodec (10k chunks, L12) | **Leroue Dense** | Dense vs ClickHouse PCO | Dense vs Pcodec (full-day) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2024-01-01 | 7.82 MB | 7.19 MB | 7.42 MB | **4.77 MB** | **39.1% smaller** | **33.7% smaller** |
+| 2024-03-05 | 40.66 MB | 38.55 MB | 39.59 MB | **26.29 MB** | **35.4% smaller** | **31.8% smaller** |
+| 2024-08-05 | 46.99 MB | 43.03 MB | 44.67 MB | **30.22 MB** | **35.7% smaller** | **29.8% smaller** |
+
+ClickHouse 27.1.1 local includes marks and primary index; standalone Pcodec 1.1.0 is column payloads only (no archive wrapper or index). Leroue figures are the recorded 10,000-trade archive runs (292-byte shared profile included once). Storage-size check only; custom preprocessing before Pcodec can narrow or reverse the gap on feeds with derived fields.
+
 This folder contains no Leroue code. To run Leroue on these days or on your own feed, request an evaluation at https://leroue.com/licensing.
+
+## Try the Live speed test
+
+[Open the interactive Live speed test](https://leroue.com/speed-test) to pick one of nine feed layouts or paste a small JSON sample and check packing and exact restoration. The recorded native C benchmark on the 1 January trades reads all seven fields in **42.6–43.5 ns per trade**, versus **176.3–181.1 ns for yyjson** (**4.1–4.2× faster**). Those are field-read measurements, not browser timings, full JSON serialization or network latency. See [the live evidence](../live/README.md) and [complete benchmarks](https://leroue.com/benchmarks). Full-day local Leroue tests require an [evaluation SDK](https://leroue.com/licensing).
 
 ## Share your run
 
-Open an issue in this repository and attach your `leroue-verify-<day>.json`, or the report downloaded from the Verify page, with your CPU and operating system.
+Open an issue at https://github.com/LeroueFin/Leroue-Benchmarks/issues and attach your `leroue-verify-<day>.json`, or the report downloaded from the Verify page, with your CPU and operating system.

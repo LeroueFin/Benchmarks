@@ -1,4 +1,4 @@
-# Leroue Benchmarks - Live Speed, Archive Storage and the Complete Flow
+# Leroue Benchmarks — Live Speed, Archive Storage and the Complete Flow
 
 Measured, reproducible benchmarks for **Leroue**, the lossless codec for financial market data.
 Website: [leroue.com](https://leroue.com) · [Benchmarks](https://leroue.com/benchmarks) · [Live speed test](https://leroue.com/speed-test)
@@ -17,7 +17,7 @@ This repository publishes measured results and methodology only. Leroue implemen
 
 ## What is Leroue?
 
-Leroue replaces verbose JSON market feeds (trades, quotes, order-book updates, tickers) with compact, feed-specific binary frames, and stores history in a compact archive. Every price, quantity, timestamp and flag is restored exactly - no rounding, no lost decimals.
+Leroue replaces verbose JSON market feeds (trades, quotes, order-book updates, tickers) with compact, feed-specific binary frames, and stores history in a compact archive. Every price, quantity, timestamp and flag is restored exactly — no rounding, no lost decimals.
 
 One feed profile and one licence give you two modes. Use either on its own, or both as one complete flow:
 
@@ -25,13 +25,13 @@ One feed profile and one licence give you two modes. Use either on its own, or b
 |---|---|---|
 | **Leroue Live** — speed first | Wire, shared memory, trading and risk systems | **42 ns** native C field reads — **over 4× faster than yyjson**; **74–78% less bandwidth** (3.9–4.5× smaller) with **no block-buffering delay** |
 | **Leroue Archive** — storage first | Tick history, end-of-day files, compliance copies, research | **59.1% smaller than ClickHouse**, **63.0% smaller than Parquet**, **62.1% smaller than JSON + zstd-19** — less than half the size in every preset |
-| **Complete flow** - Live → Archive → Replay | Firms that trade on the feed and keep its history | Receive and read at 42 ns, roll straight into archive, restore at about **1.0 GB/s** back into Live frames |
+| **Complete flow** — Live → Archive → Replay | Firms that trade on the feed and keep its history | Receive and read at 42 ns, roll straight into archive, restore at about **1.0 GB/s** back into Live frames |
 
 ### Choose the archive preset that suits you
 
 | Preset | Best for | Measured highlight (native C, complete real trading day, JSON in to archive out) |
 |---|---|---|
-| **Fast** (level 3) | Rolling files during the trading day | Writes at **42.0 MB/s** in about **8.1 MiB** of memory - **5.8× faster than ClickHouse in 56× less memory**, and 55.3% smaller |
+| **Fast** (level 3) | Rolling files during the trading day | Writes at **42.0 MB/s** in about **8.1 MiB** of memory — **5.8× faster than ClickHouse in 56× less memory**, and 55.3% smaller |
 | **Balanced** (level 7) | Daily tick archives | Writes at **37.7 MB/s**, smaller again than Fast (56.4% below ClickHouse) |
 | **Dense** (level 19) | Cold storage, audit and compliance | **2.6× faster writes** than JSON + zstd-19 (9.7 vs 3.7 MB/s) with **55% less memory** (16.5 vs 36.4 MiB), and the smallest files: 59.1% below ClickHouse |
 | **Indexed** (opt-in) | Reading selected rows or time windows | Independent 1,000-message chunks behind a small directory, so a range opens only the chunks it needs |
@@ -60,7 +60,7 @@ One feed profile and one licence give you two modes. Use either on its own, or b
 
 ## The dataset: a complete real trading day
 
-- Official **Binance Vision** spot trades for **BTCUSDT, LTCUSDT and LINKUSDT**, **1 January 2024 UTC** - **1,278,589 trades**.
+- Official **Binance Vision** spot trades for **BTCUSDT, LTCUSDT and LINKUSDT**, **1 January 2024 UTC** — **1,278,589 trades**.
 - All seven fields kept: trade id, price, quantity, quote quantity, timestamp, buyer-maker flag, best-match flag. Every decimal digit kept; no events invented.
 - Processed as **129 rolling files of 10,000 trades**. Source checksums are in `flow/sources.json`.
 - **Every trade restored exactly**; whole-day counts and SHA-256 hashes match.
@@ -68,6 +68,8 @@ One feed profile and one licence give you two modes. Use either on its own, or b
 ---
 
 ## 1. Live speed results
+
+[Try the interactive Live speed test](https://leroue.com/speed-test): choose one of nine feed layouts or paste a small JSON sample to check packing and exact restoration. The native C field-read measurements below are recorded benchmark results, not timings measured on your computer by the browser demo; they are not end-to-end network latency. Run Leroue locally on full days with an [evaluation SDK](https://leroue.com/licensing).
 
 Native C, reading all seven fields of every trade (median of three passes):
 
@@ -132,6 +134,18 @@ All three presets lead on the measured full-day trades test: **55.3–59.1% smal
 
 Same machine, one core per tool, median of three whole-day runs. Memory is whole-process peak, not codec working memory. These are archive measurements, not equivalent database-query or restore-speed comparisons. Parquet writes faster; plain zstd and gzip restore JSON faster. Every measured row, including historical results, remains in `archive/real-day-current.csv` and `BENCHMARK-RESULTS.md`.
 
+### Leroue vs ClickHouse PCO and off-the-shelf Pcodec (three full days)
+
+Because ClickHouse also offers a beta Pcodec (`PCO`) codec and Pcodec can be used directly on numeric columns, we measured both across all three real Binance spot trading days (16.5 million trades total, every value restored exactly):
+
+| Day | Trades | ClickHouse (best incl. PCO) | Pcodec (full-day, L12) | Pcodec (10k chunks, L12) | **Leroue Fast** | **Leroue Dense** | Dense vs ClickHouse PCO | Dense vs Pcodec (full-day) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2024-01-01 · Quiet | 1,278,589 | 7.82 MB | 7.19 MB | 7.42 MB | **5.21 MB** | **4.77 MB** | **39.1% smaller** | **33.7% smaller** |
+| 2024-03-05 · Busy | 6,722,540 | 40.66 MB | 38.55 MB | 39.59 MB | **28.34 MB** | **26.29 MB** | **35.4% smaller** | **31.8% smaller** |
+| 2024-08-05 · Heaviest | 8,498,211 | 46.99 MB | 43.03 MB | 44.67 MB | **32.55 MB** | **30.22 MB** | **35.7% smaller** | **29.8% smaller** |
+
+Measured 28 December 2026. ClickHouse 27.1.1 local (`enable_pco_codec=1`, one merged part per market, smallest measured codec per numeric column, marks and primary index included). Pcodec 1.1.0 applied directly to exact scaled numeric columns (level 12, best delta setting per chunk; booleans bit-packed + zstd-19) with no archive wrapper or index, and without custom derived-column preprocessing. Leroue sizes are the recorded 10,000-trade archive runs (shared 292-byte profile included once). Storage-size comparison only; custom derived-column preprocessing before Pcodec can narrow or reverse the gap on feeds with derived fields.
+
 ---
 
 ## 3. The complete flow
@@ -169,7 +183,7 @@ Measured on this day: every trade restored exactly in Live and all three solid a
 
 ## 4. Nine feed formats
 
-Leroue ships layouts for nine venue formats: Binance trades, best bid/ask and order-book updates, Coinbase matches and ticker, OANDA FX pricing, Bybit perpetual trades, OKX trades and Alpaca US stock trades. All nine were checked on 90 generated streams of 10,000 messages at every preset with the previous archive release: every message restored exactly, and no file grew. None of these layouts publishes a derived trade value, so the current release writes the same archives for them (checked byte for byte on 54 generated streams). Results are in `archive/column-delta-synthetic.json` and `live/`. Your own feed will have its own numbers - send a sample for a measured pilot.
+Leroue ships layouts for nine venue formats: Binance trades, best bid/ask and order-book updates, Coinbase matches and ticker, OANDA FX pricing, Bybit perpetual trades, OKX trades and Alpaca US stock trades. All nine were checked on 90 generated streams of 10,000 messages at every preset with the previous archive release: every message restored exactly, and no file grew. None of these layouts publishes a derived trade value, so the current release writes the same archives for them (checked byte for byte on 54 generated streams). Results are in `archive/column-delta-synthetic.json` and `live/`. Your own feed will have its own numbers — send a sample for a measured pilot.
 
 ---
 
@@ -180,7 +194,8 @@ Leroue ships layouts for nine venue formats: Binance trades, best bid/ask and or
 | `live/` | Native C read benchmarks and nine-format live results |
 | `archive/` | Full-day archive results, per-market and per-file rows, speed and memory phases, competitor baselines |
 | `flow/` | Real-day per-batch results, native read results, summary and source checksums |
-| `wire/` | Measured binary payload sizes and clearly labelled transmission-time estimates |
+| [`wire/`](https://github.com/LeroueFin/Leroue-Benchmarks/tree/main/wire) (generated release) | Measured binary payload sizes and clearly labelled transmission-time estimates |
+| `verify/` | Public data sources, recorded sizes and one open standard-baseline runner |
 
 Each result folder includes its own README. Every source JSON has a matching `-all-fields.csv`, preserving all scalar values (including metadata, hashes and historical totals), in addition to convenient measurement tables. Current results use `archive/real-day-current.*`; `archive/column-delta-*` and `archive/current-*` hold the **previous archive release**, and `flow/summary.json` and its CSVs preserve the **original** study. Do not substitute those older totals for the current headline.
 
@@ -188,7 +203,7 @@ Each result folder includes its own README. Every source JSON has a matching `-a
 
 JSON results are authoritative. CSV exports include per-market, per-preset and phase measurements. `SHA256SUMS.txt` records file hashes and `RELEASE-MANIFEST.json` records the public inventory. Source dataset URLs and hashes are in `flow/sources.json`; raw exchange data is not redistributed.
 
-The binary payload study in `wire/binary-wire-results.json` is generated reference data. Transmission estimates count payload bytes at a stated link rate, not real network latency. It contains no measured end-to-end ranking against SBE, Protobuf, FlatBuffers or MessagePack.
+The binary payload study in [wire/binary-wire-results.json](https://github.com/LeroueFin/Leroue-Benchmarks/blob/main/wire/binary-wire-results.json) is generated reference data. Transmission estimates count payload bytes at a stated link rate, not real network latency. It contains no measured end-to-end ranking against SBE, Protobuf, FlatBuffers or MessagePack.
 
 ## How it was measured
 
@@ -204,6 +219,6 @@ The binary payload study in `wire/binary-wire-results.json` is generated referen
 
 ## Links
 
-[Leroue website](https://leroue.com) · [GitHub](https://github.com/LeroueFin) · [Medium](https://medium.com/@bengrenier)
+[Leroue website](https://leroue.com) · [GitHub](https://github.com/LeroueFin/Leroue-Benchmarks) · [Medium](https://medium.com/@bengrenier)
 
 © 2026 Leroue · All Rights Reserved. Results and documentation only; no codec, SDK, profiles or keys.
