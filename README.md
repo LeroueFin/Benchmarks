@@ -271,7 +271,7 @@ Measured on this day: every trade restored exactly in Live and all three solid a
 
 ## 4. Nine feed formats
 
-Leroue ships layouts for nine venue formats: Binance trades, best bid/ask and order-book updates, Coinbase matches and ticker, OANDA FX pricing, Bybit perpetual trades, OKX trades and Alpaca US stock trades. All nine were checked on 90 generated streams of 10,000 messages at every preset with the previous archive release: every message restored exactly, and no file grew. None of these layouts publishes a derived trade value, so the current release writes the same archives for them (checked byte for byte on 54 generated streams). Results are in `archive/column-delta-synthetic.json` and `live/`. Your own feed will have its own numbers — send a sample for a measured pilot.
+Leroue ships layouts for nine venue formats: Binance trades, best bid/ask and order-book updates, Coinbase matches and ticker, OANDA FX pricing, Bybit perpetual trades, OKX trades and Alpaca US stock trades. All nine were checked on 90 generated streams of 10,000 messages at every preset with the previous archive release: every message restored exactly, and no file grew. None of these layouts publishes a derived trade value, so the current release writes the same archives for them (checked byte for byte on 54 generated streams). Results are in `archive/column-delta-synthetic.json` and `live/`. Your own feed will have its own numbers - send a sample for a measured pilot.
 
 ---
 
