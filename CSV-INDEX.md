@@ -44,3 +44,5 @@ CSV config tables repeat parent batch fields. Sum archive config bytes **after f
 Open the files directly in a spreadsheet, import comma-separated UTF-8, and set hashes/long ids as text. Blank absent cells mean unavailable; `null` means a recorded JSON null, not zero. Dot/bracket column names are source field paths, not undocumented units: see METHODOLOGY.md and the source metadata. Most percentages use `100 × (1 − stored/reference)`; a negative saving means larger.
 
 JSON is authoritative; the release includes matching CSV exports, a complete report and SHA-256 checksums. Future contributions should live in a separate study folder with their own provenance and checksums.
+
+`pcodec/beast-monster-markets.csv` has one row per market file of the Leroue v Pcodec study (stored bytes, one-core and eight-core seconds, peak process memory); `pcodec/beast-monster.json` is the authoritative record.

@@ -212,6 +212,19 @@
       "scalar_fields": 78
     },
     {
+      "path": "pcodec/README.md"
+    },
+    {
+      "path": "pcodec/beast-monster-all-fields.csv"
+    },
+    {
+      "path": "pcodec/beast-monster-markets.csv"
+    },
+    {
+      "path": "pcodec/beast-monster.json",
+      "scalar_fields": 755
+    },
+    {
       "path": "verify/README.md"
     },
     {

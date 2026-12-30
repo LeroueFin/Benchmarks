@@ -1,0 +1,1261 @@
+{
+  "study": "Leroue Trade Archive (Beast and Monster) and Pcodec on three complete Binance spot trading days",
+  "measured": "2026-12-30",
+  "source": "Binance Vision spot trades: BTCUSDT, LTCUSDT, LINKUSDT (see verify/days.json for URLs and SHA-256)",
+  "pcodecMethod": "Pcodec 1.1.0 at level 12 was given the same head start as Leroue: the quote-quantity column was left out because it equals price \u00d7 quantity on these days, sequential trade ids and the constant best-match flag were not charged, each numeric column used the smaller of its original and tick-normalised integers with the best of five delta settings, the maker flag was bit-packed and compressed with zstd-19, and no container bytes were added. Leroue Beast and Monster sizes are the complete archive files, which restore the exchange's CSV file byte for byte. Leroue Dense is the recorded standard archive of the same days in 10,000-trade files.",
+  "timing": "Equal budgets: one core versus one core, and eight Leroue threads versus eight Pcodec worker processes. The Pcodec library is single-threaded; its measured eight-worker adapter splits all columns into independent 262,144-trade chunks. Both methods use the same chunk boundaries at eight cores. Numeric columns are already in memory, median of three after an untimed warm-up, measured in sequential passes on the same shared Linux Xeon host. Pcodec selection and pool startup are excluded; worker dispatch, codec calls, shared-output copying and restore scatter are included. Leroue includes its in-memory archive allocation and checks. CSV parsing/formatting and disk I/O are excluded for both. Process-file timings remain the earlier 30 December study, not these codec-only timings. Shared-host results are not production-host certification.",
+  "offTheShelfPcodec": "Recorded 28 December 2026: Pcodec 1.1.0 level 12, best delta setting, on all five numeric columns as published, full-day chunks.",
+  "checks": {
+    "everyArchiveRestoredTheCsvExactly": true,
+    "sameBytesOnOneAndEightThreads": true,
+    "sameBytesFromCNodeAndPython": true,
+    "eachKitRestoredAnotherKitsArchive": true,
+    "pcodecEightWorkerColumnsRestoredExactly": true
+  },
+  "summary": {
+    "beastDay": "9.6\u201311.6",
+    "monsterDay": "13.1\u201314.1",
+    "beastFile": "4.3\u201312.9",
+    "monsterFile": "6.0\u201315.5",
+    "beastShelf": "63.5\u201364.4",
+    "monsterShelf": "64.5\u201365.3",
+    "monsterDense": "46.5\u201350.4",
+    "beastDense": "44.9\u201348.4",
+    "beastWriteX": "1.2\u20132.1",
+    "mem1": "14\u201375",
+    "mem8": "14\u2013587",
+    "trades": 16499340
+  },
+  "days": [
+    {
+      "date": "2024-01-01",
+      "label": "Quiet",
+      "trades": 1278589,
+      "csvBytes": 93960063,
+      "pcodecSameStep": 2971806,
+      "beast": 2626062,
+      "monster": 2552310,
+      "pcodecOffTheShelf": 7186037,
+      "leroueDense": 4766531,
+      "measuredUtc": "2026-12-30T02:35:00Z",
+      "speedMeasuredUtc": "2026-12-30T03:52:24Z",
+      "speedHost": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor @ 2.30GHz\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      1\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0x1\nBogoMIPS:                                4600.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               512 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                504 MiB (1 instance)\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "speedMethod": "Public run-baselines.py, executed end to end on this day; median of three after warm-up",
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "trades": 1114623,
+          "csvBytes": 82411197,
+          "csvSha256": "39bccbd4b04080d703947f14876216705720c47cb72cab3e5a75985ea8afc260",
+          "pcodecSameStep": 2530313,
+          "pcodecColumns": {
+            "price": 406318,
+            "quantity": 1355013,
+            "time": 680966,
+            "makerFlagZstd19": 88016
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.263,
+            "decodeSeconds": 0.0158
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 5,
+            "storedBytes": 2531209,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 406451,
+              "quantity": 1355224,
+              "time": 681147,
+              "maker": 88387
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0465,
+              "decodeSeconds": 0.0037
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0418,
+                0.0493,
+                0.0465
+              ],
+              "decode": [
+                0.004,
+                0.0037,
+                0.0036
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 2204814,
+            "archiveSha256": "683232aea61d7312bb0672fdfb3a44ba0937ae05bfebf410c5e0730ded113447",
+            "smallerThanPcodecPercent": 12.86,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.2131,
+              "restoreSeconds": 0.2704
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0654,
+              "restoreSeconds": 0.3025
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.4775,
+                "restoreSeconds": 0.4449,
+                "writePeakMiB": 68.4,
+                "restorePeakMiB": 50.4
+              },
+              "eightCores": {
+                "writeSeconds": 0.2168,
+                "restoreSeconds": 0.1625,
+                "writePeakMiB": 226.8,
+                "restorePeakMiB": 191.5
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.675,
+              "restoreSeconds": 0.515
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 2138437,
+            "archiveSha256": "f87e7a711c58234e38a60bffaec23dce820419272ce1e2c718a97d44525830ea",
+            "smallerThanPcodecPercent": 15.49,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.6011,
+              "restoreSeconds": 0.668
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.181,
+              "restoreSeconds": 0.2519
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.7835,
+                "restoreSeconds": 0.8283,
+                "writePeakMiB": 74.8,
+                "restorePeakMiB": 56.8
+              },
+              "eightCores": {
+                "writeSeconds": 0.2833,
+                "restoreSeconds": 0.2793,
+                "writePeakMiB": 259.7,
+                "restorePeakMiB": 209.1
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 1.078,
+              "restoreSeconds": 0.952
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LTCUSDT",
+          "trades": 65631,
+          "csvBytes": 4599171,
+          "csvSha256": "daab7d630dac86dbe9dcc0ac1e956d49453cdd20c2e6c65440bd63010526d64f",
+          "pcodecSameStep": 191316,
+          "pcodecColumns": {
+            "price": 10486,
+            "quantity": 102136,
+            "time": 71844,
+            "makerFlagZstd19": 6850
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.0425,
+            "decodeSeconds": 0.0006
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 1,
+            "storedBytes": 191316,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 10486,
+              "quantity": 102136,
+              "time": 71844,
+              "maker": 6850
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0237,
+              "decodeSeconds": 0.0014
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0259,
+                0.0236,
+                0.0237
+              ],
+              "decode": [
+                0.0019,
+                0.0014,
+                0.0013
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 183135,
+            "archiveSha256": "c6902a3a1567967238906369340aa1251aef3f2bd9b90581a2efe435a7b806d9",
+            "smallerThanPcodecPercent": 4.28,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.0202,
+              "restoreSeconds": 0.0184
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0159,
+              "restoreSeconds": 0.0203
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.0352,
+                "restoreSeconds": 0.0325,
+                "writePeakMiB": 15.2,
+                "restorePeakMiB": 13.9
+              },
+              "eightCores": {
+                "writeSeconds": 0.0354,
+                "restoreSeconds": 0.0349,
+                "writePeakMiB": 15.2,
+                "restorePeakMiB": 14
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.132,
+              "restoreSeconds": 0.106
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 179899,
+            "archiveSha256": "552ede6c400907ab107d5ea66411856073bb6afb40e0c7b19abdc5f35aec40ea",
+            "smallerThanPcodecPercent": 5.97,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.0475,
+              "restoreSeconds": 0.0468
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0484,
+              "restoreSeconds": 0.0472
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.0659,
+                "restoreSeconds": 0.0632,
+                "writePeakMiB": 21.6,
+                "restorePeakMiB": 20.4
+              },
+              "eightCores": {
+                "writeSeconds": 0.069,
+                "restoreSeconds": 0.0623,
+                "writePeakMiB": 21.7,
+                "restorePeakMiB": 20.4
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.161,
+              "restoreSeconds": 0.14
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LINKUSDT",
+          "trades": 98335,
+          "csvBytes": 6949695,
+          "csvSha256": "0e76a6d25cb9a89ad0f650fac0d4f8dd7f9b6353f785653192eb99cad2e0fa6e",
+          "pcodecSameStep": 250177,
+          "pcodecColumns": {
+            "price": 21399,
+            "quantity": 144525,
+            "time": 76082,
+            "makerFlagZstd19": 8171
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.0423,
+            "decodeSeconds": 0.0009
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 1,
+            "storedBytes": 250177,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 21399,
+              "quantity": 144525,
+              "time": 76082,
+              "maker": 8171
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0281,
+              "decodeSeconds": 0.0019
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.031,
+                0.028,
+                0.0281
+              ],
+              "decode": [
+                0.0025,
+                0.0019,
+                0.0017
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 238113,
+            "archiveSha256": "fdc0f8551f6131adb524c9bdc611f5ab9c9c2a41ca8d8b870b94aad57c297318",
+            "smallerThanPcodecPercent": 4.82,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.0224,
+              "restoreSeconds": 0.0273
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0258,
+              "restoreSeconds": 0.0283
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.0544,
+                "restoreSeconds": 0.0595,
+                "writePeakMiB": 21.5,
+                "restorePeakMiB": 19.8
+              },
+              "eightCores": {
+                "writeSeconds": 0.0504,
+                "restoreSeconds": 0.0501,
+                "writePeakMiB": 21.5,
+                "restorePeakMiB": 19.8
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.185,
+              "restoreSeconds": 0.124
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 233974,
+            "archiveSha256": "6edd2054f27c78763ea420c26ee57b70e7796ec89878a53549a616e556294914",
+            "smallerThanPcodecPercent": 6.48,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.0814,
+              "restoreSeconds": 0.072
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0742,
+              "restoreSeconds": 0.0853
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.0937,
+                "restoreSeconds": 0.088,
+                "writePeakMiB": 28,
+                "restorePeakMiB": 26.3
+              },
+              "eightCores": {
+                "writeSeconds": 0.0893,
+                "restoreSeconds": 0.0825,
+                "writePeakMiB": 28.1,
+                "restorePeakMiB": 26.3
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.199,
+              "restoreSeconds": 0.174
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        }
+      ]
+    },
+    {
+      "date": "2024-03-05",
+      "label": "Busy",
+      "trades": 6722540,
+      "csvBytes": 492263128,
+      "pcodecSameStep": 15381407,
+      "beast": 13738806,
+      "monster": 13360275,
+      "pcodecOffTheShelf": 38553442,
+      "leroueDense": 26287311,
+      "measuredUtc": "2026-12-30T02:38:10Z",
+      "speedMeasuredUtc": "2026-12-30T03:54:34Z",
+      "speedHost": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor @ 2.30GHz\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      1\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0x1\nBogoMIPS:                                4600.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               512 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                504 MiB (1 instance)\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "speedMethod": "Public run-baselines.py, executed end to end on this day; median of three after warm-up",
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "trades": 5310706,
+          "csvBytes": 393250145,
+          "csvSha256": "8020d0455d77e91b1dee068c9ece63aa49ef06cb508f93ead5335784cd3d672e",
+          "pcodecSameStep": 12103299,
+          "pcodecColumns": {
+            "price": 2644904,
+            "quantity": 6750640,
+            "time": 2344907,
+            "makerFlagZstd19": 362848
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "original",
+              "delta": "lookback"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 1.3145,
+            "decodeSeconds": 0.1015
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 21,
+            "storedBytes": 12095638,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 2635790,
+              "quantity": 6751706,
+              "time": 2345069,
+              "maker": 363073
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.1766,
+              "decodeSeconds": 0.0162
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.1766,
+                0.1801,
+                0.1734
+              ],
+              "decode": [
+                0.0164,
+                0.0141,
+                0.0162
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 10738136,
+            "archiveSha256": "196c718616dcf98602efa82491f57aaa393069cc0550a7892534c63f9660dcff",
+            "smallerThanPcodecPercent": 11.28,
+            "codecOnlyOneCore": {
+              "writeSeconds": 1.0089,
+              "restoreSeconds": 1.153
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.1582,
+              "restoreSeconds": 0.1805
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 2.1696,
+                "restoreSeconds": 2.1644,
+                "writePeakMiB": 68.6,
+                "restorePeakMiB": 68.9
+              },
+              "eightCores": {
+                "writeSeconds": 0.7566,
+                "restoreSeconds": 0.8849,
+                "writePeakMiB": 534.7,
+                "restorePeakMiB": 349
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 2.634,
+              "restoreSeconds": 2.084
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 10419052,
+            "archiveSha256": "1cbfa5c7266edfa9e861a7e149bd35bb1e7b8350540e1ad13ab0d97f62804a9e",
+            "smallerThanPcodecPercent": 13.92,
+            "codecOnlyOneCore": {
+              "writeSeconds": 2.5951,
+              "restoreSeconds": 2.7908
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.4583,
+              "restoreSeconds": 0.4708
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 3.9872,
+                "restoreSeconds": 3.8514,
+                "writePeakMiB": 75.1,
+                "restorePeakMiB": 75.4
+              },
+              "eightCores": {
+                "writeSeconds": 1.9438,
+                "restoreSeconds": 1.145,
+                "writePeakMiB": 586.8,
+                "restorePeakMiB": 376.5
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 4.704,
+              "restoreSeconds": 3.928
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LTCUSDT",
+          "trades": 626825,
+          "csvBytes": 43885062,
+          "csvSha256": "734ee4353cf81b7ce73faae3aef1cbd0fcb0ed0ad05437069114abc995527d51",
+          "pcodecSameStep": 1558224,
+          "pcodecColumns": {
+            "price": 133915,
+            "quantity": 950222,
+            "time": 420700,
+            "makerFlagZstd19": 53387
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.2151,
+            "decodeSeconds": 0.0055
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 3,
+            "storedBytes": 1559592,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 133710,
+              "quantity": 952149,
+              "time": 420119,
+              "maker": 53614
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0564,
+              "decodeSeconds": 0.0026
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0598,
+                0.0563,
+                0.0564
+              ],
+              "decode": [
+                0.0039,
+                0.0022,
+                0.0026
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 1443942,
+            "archiveSha256": "cb1c1112e4f65d2fbe94f14e196f3a94fc7eb57fb8f0212795157acaaa2719ee",
+            "smallerThanPcodecPercent": 7.33,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.128,
+              "restoreSeconds": 0.1501
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0544,
+              "restoreSeconds": 0.0671
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.2754,
+                "restoreSeconds": 0.2704,
+                "writePeakMiB": 67.5,
+                "restorePeakMiB": 48.6
+              },
+              "eightCores": {
+                "writeSeconds": 0.1653,
+                "restoreSeconds": 0.1543,
+                "writePeakMiB": 124.8,
+                "restorePeakMiB": 93
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.482,
+              "restoreSeconds": 0.361
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 1422295,
+            "archiveSha256": "f630a49beb30c4247041614f28557df1db0ccca7e13bce04580a3f528fdd40d5",
+            "smallerThanPcodecPercent": 8.72,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.3509,
+              "restoreSeconds": 0.3803
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.1534,
+              "restoreSeconds": 0.1671
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.4968,
+                "restoreSeconds": 0.4991,
+                "writePeakMiB": 74.1,
+                "restorePeakMiB": 55.1
+              },
+              "eightCores": {
+                "writeSeconds": 0.2842,
+                "restoreSeconds": 0.2465,
+                "writePeakMiB": 143.8,
+                "restorePeakMiB": 112.8
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.819,
+              "restoreSeconds": 0.647
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LINKUSDT",
+          "trades": 785009,
+          "csvBytes": 55127921,
+          "csvSha256": "dbc0427398847a13a8cee1dcbc44231e94dfe77a3c4d62cc2afddf10e4a39517",
+          "pcodecSameStep": 1719884,
+          "pcodecColumns": {
+            "price": 205203,
+            "quantity": 995804,
+            "time": 461837,
+            "makerFlagZstd19": 57040
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.195,
+            "decodeSeconds": 0.0073
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 3,
+            "storedBytes": 1720137,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 205237,
+              "quantity": 995918,
+              "time": 461843,
+              "maker": 57139
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0399,
+              "decodeSeconds": 0.0031
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0399,
+                0.0393,
+                0.061
+              ],
+              "decode": [
+                0.0036,
+                0.0031,
+                0.003
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 1556728,
+            "archiveSha256": "2458788955b0320d6d42544e263e9471a3043e13671e5d2a64cd921bf19308b6",
+            "smallerThanPcodecPercent": 9.49,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.1435,
+              "restoreSeconds": 0.1694
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0542,
+              "restoreSeconds": 0.0648
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.3178,
+                "restoreSeconds": 0.322,
+                "writePeakMiB": 67.5,
+                "restorePeakMiB": 48.5
+              },
+              "eightCores": {
+                "writeSeconds": 0.1643,
+                "restoreSeconds": 0.1492,
+                "writePeakMiB": 154.8,
+                "restorePeakMiB": 138.3
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.544,
+              "restoreSeconds": 0.396
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 1518928,
+            "archiveSha256": "317ff075fbcdd9a1d4dc203de3fb5bb64430ca1effc77cbb0e14d050397e20d5",
+            "smallerThanPcodecPercent": 11.68,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.379,
+              "restoreSeconds": 0.4108
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.14,
+              "restoreSeconds": 0.1497
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.5469,
+                "restoreSeconds": 0.5655,
+                "writePeakMiB": 73.9,
+                "restorePeakMiB": 55.1
+              },
+              "eightCores": {
+                "writeSeconds": 0.256,
+                "restoreSeconds": 0.2435,
+                "writePeakMiB": 174.5,
+                "restorePeakMiB": 157.4
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.851,
+              "restoreSeconds": 0.692
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        }
+      ]
+    },
+    {
+      "date": "2024-08-05",
+      "label": "Heaviest",
+      "trades": 8498211,
+      "csvBytes": 623165338,
+      "pcodecSameStep": 17239361,
+      "beast": 15582573,
+      "monster": 14985824,
+      "pcodecOffTheShelf": 43026496,
+      "leroueDense": 30221826,
+      "measuredUtc": "2026-12-30T02:41:46Z",
+      "speedMeasuredUtc": "2026-12-30T03:56:42Z",
+      "speedHost": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  8\nOn-line CPU(s) list:                     0-7\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor @ 2.30GHz\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      1\nCore(s) per socket:                      8\nSocket(s):                               1\nStepping:                                1\nMicrocode version:                       0x1\nBogoMIPS:                                4600.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               384 KiB (8 instances)\nL1i cache:                               512 KiB (8 instances)\nL2 cache:                                16 MiB (8 instances)\nL3 cache:                                504 MiB (1 instance)\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "speedMethod": "Public run-baselines.py, executed end to end on this day; median of three after warm-up",
+      "markets": [
+        {
+          "symbol": "BTCUSDT",
+          "trades": 7568497,
+          "csvBytes": 558376455,
+          "csvSha256": "3089bbf8affd8667c99ab52c1c50ee167d34e0e8739484ea35f22894dcfd8554",
+          "pcodecSameStep": 15118348,
+          "pcodecColumns": {
+            "price": 3855280,
+            "quantity": 8176763,
+            "time": 2663044,
+            "makerFlagZstd19": 423261
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "original",
+              "delta": "lookback"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 1.6486,
+            "decodeSeconds": 0.1526
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 29,
+            "storedBytes": 15121687,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 3853428,
+              "quantity": 8177392,
+              "time": 2663416,
+              "maker": 427451
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.222,
+              "decodeSeconds": 0.0234
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.2247,
+                0.222,
+                0.221
+              ],
+              "decode": [
+                0.0241,
+                0.0234,
+                0.0192
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 13627371,
+            "archiveSha256": "7c50f844e51d84480ff48cb2b50f1bda1cf8a6d9ff298716c4e643953db6df2b",
+            "smallerThanPcodecPercent": 9.86,
+            "codecOnlyOneCore": {
+              "writeSeconds": 1.2736,
+              "restoreSeconds": 1.4646
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.1849,
+              "restoreSeconds": 0.2124
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 2.9311,
+                "restoreSeconds": 2.8412,
+                "writePeakMiB": 68.5,
+                "restorePeakMiB": 50.3
+              },
+              "eightCores": {
+                "writeSeconds": 1.0971,
+                "restoreSeconds": 1.1106,
+                "writePeakMiB": 533.7,
+                "restorePeakMiB": 388.1
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 3.338,
+              "restoreSeconds": 2.801
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 13077539,
+            "archiveSha256": "d0edebafbbd557e07ab2b5aabe3b7b8948dce7a58978971f6e918bfd4f4025fc",
+            "smallerThanPcodecPercent": 13.5,
+            "codecOnlyOneCore": {
+              "writeSeconds": 3.1562,
+              "restoreSeconds": 3.3762
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.4628,
+              "restoreSeconds": 0.4883
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 4.9715,
+                "restoreSeconds": 4.7695,
+                "writePeakMiB": 74.9,
+                "restorePeakMiB": 56.8
+              },
+              "eightCores": {
+                "writeSeconds": 1.7792,
+                "restoreSeconds": 1.3211,
+                "writePeakMiB": 585.5,
+                "restorePeakMiB": 414.1
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 5.682,
+              "restoreSeconds": 5.259
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LTCUSDT",
+          "trades": 513935,
+          "csvBytes": 35848136,
+          "csvSha256": "3595b30c67373ee829ab56163a439bfc6796ca33b587fe5e97a33dc6aed6cfdb",
+          "pcodecSameStep": 1189098,
+          "pcodecColumns": {
+            "price": 99062,
+            "quantity": 717756,
+            "time": 329286,
+            "makerFlagZstd19": 42994
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.1575,
+            "decodeSeconds": 0.0043
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 2,
+            "storedBytes": 1188956,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 99085,
+              "quantity": 717680,
+              "time": 329297,
+              "maker": 42894
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0477,
+              "decodeSeconds": 0.0033
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0533,
+                0.0475,
+                0.0477
+              ],
+              "decode": [
+                0.0036,
+                0.0033,
+                0.0032
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 1091580,
+            "archiveSha256": "8e6a76b8ce3b4f9fe0e76e52ba0a70a1bf176477f005c1244c5e51fbcc117961",
+            "smallerThanPcodecPercent": 8.2,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.0959,
+              "restoreSeconds": 0.1166
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0497,
+              "restoreSeconds": 0.0617
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.2329,
+                "restoreSeconds": 0.2311,
+                "writePeakMiB": 67.4,
+                "restorePeakMiB": 48.3
+              },
+              "eightCores": {
+                "writeSeconds": 0.17,
+                "restoreSeconds": 0.1561,
+                "writePeakMiB": 101.9,
+                "restorePeakMiB": 77.9
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.424,
+              "restoreSeconds": 0.317
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 1061338,
+            "archiveSha256": "8456fbc45bdefb27aeaac9e9685b660e8047b5f510dd0ccbe84189b8e0ba5255",
+            "smallerThanPcodecPercent": 10.74,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.2744,
+              "restoreSeconds": 0.2989
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.1421,
+              "restoreSeconds": 0.1541
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.4146,
+                "restoreSeconds": 0.4108,
+                "writePeakMiB": 73.8,
+                "restorePeakMiB": 54.8
+              },
+              "eightCores": {
+                "writeSeconds": 0.2434,
+                "restoreSeconds": 0.2276,
+                "writePeakMiB": 114.5,
+                "restorePeakMiB": 102
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.642,
+              "restoreSeconds": 0.567
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        },
+        {
+          "symbol": "LINKUSDT",
+          "trades": 415779,
+          "csvBytes": 28940747,
+          "csvSha256": "dfc72619cbe3b42b62e25f08879d3c30b9cb43e495e0c9859e7f8ac5349c5172",
+          "pcodecSameStep": 931915,
+          "pcodecColumns": {
+            "price": 37588,
+            "quantity": 630880,
+            "time": 232071,
+            "makerFlagZstd19": 31376
+          },
+          "pcodecSelected": {
+            "price": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "quantity": {
+              "representation": "normalised",
+              "delta": "auto"
+            },
+            "time": {
+              "representation": "original",
+              "delta": "auto"
+            }
+          },
+          "pcodecOneCore": {
+            "encodeSeconds": 0.153,
+            "decodeSeconds": 0.0043
+          },
+          "pcodecEightCores": {
+            "workers": 8,
+            "chunkTrades": 262144,
+            "chunks": 2,
+            "storedBytes": 931159,
+            "exactColumns": true,
+            "columnBytes": {
+              "price": 37693,
+              "quantity": 629552,
+              "time": 232466,
+              "maker": 31448
+            },
+            "codecOnly": {
+              "encodeSeconds": 0.0637,
+              "decodeSeconds": 0.0039
+            },
+            "samplesSeconds": {
+              "encode": [
+                0.0687,
+                0.0628,
+                0.0637
+              ],
+              "decode": [
+                0.0045,
+                0.0039,
+                0.0032
+              ]
+            },
+            "method": "8-worker chunk adapter; pool startup/selection excluded; dispatch, codec, shared output copy and restore scatter included; chunk directory and GCD metadata uncharged"
+          },
+          "beast": {
+            "archiveBytes": 863622,
+            "archiveSha256": "a17e8f9382d4596b118acb56edf642e2339aac337db1a98a35578cc1e72baee3",
+            "smallerThanPcodecPercent": 7.33,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.08,
+              "restoreSeconds": 0.0946
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.0507,
+              "restoreSeconds": 0.0631
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.1876,
+                "restoreSeconds": 0.1693,
+                "writePeakMiB": 63.1,
+                "restorePeakMiB": 48.3
+              },
+              "eightCores": {
+                "writeSeconds": 0.1369,
+                "restoreSeconds": 0.132,
+                "writePeakMiB": 83.1,
+                "restorePeakMiB": 59.1
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.372,
+              "restoreSeconds": 0.279
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          },
+          "monster": {
+            "archiveBytes": 846947,
+            "archiveSha256": "e305ad96be309adf83d7be01164f062509173e4f20352c38666feb962dd8a98a",
+            "smallerThanPcodecPercent": 9.12,
+            "codecOnlyOneCore": {
+              "writeSeconds": 0.2183,
+              "restoreSeconds": 0.2348
+            },
+            "codecOnlyEightCores": {
+              "writeSeconds": 0.1428,
+              "restoreSeconds": 0.1549
+            },
+            "fileToFile": {
+              "oneCore": {
+                "writeSeconds": 0.3326,
+                "restoreSeconds": 0.3189,
+                "writePeakMiB": 69.6,
+                "restorePeakMiB": 54.8
+              },
+              "eightCores": {
+                "writeSeconds": 0.2352,
+                "restoreSeconds": 0.2196,
+                "writePeakMiB": 96.1,
+                "restorePeakMiB": 66.7
+              }
+            },
+            "nodeOneCoreFileToFile": {
+              "writeSeconds": 0.592,
+              "restoreSeconds": 0.477
+            },
+            "exactCsv": true,
+            "sameBytesOneAndEightThreads": true,
+            "sameBytesCNodePython": true,
+            "crossRestore": true
+          }
+        }
+      ]
+    }
+  ]
+}
